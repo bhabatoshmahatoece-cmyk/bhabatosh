@@ -4,15 +4,16 @@ import joblib
 import streamlit as st
 import os
 
-MODEL_PATH=os.path.join(os.path.dirname(__file__),"SVC.joblib")
-@st.cache_resourse
+MODEL_PATH="os.path.join(os.path.dirname(__file__),'SVC.joblib')"
+
+@st.cache_resource
 def load_model():
     return joblib.load("SVC.joblib")
 model=load_model()
 
-model=joblib.load("svc.joblib")
+model=joblib.load("SVC.joblib")
 
-st.set_page_config(
+st.set_page_config( 
     page_title="CANCER DETECTION",
     layout="wide"
 )
@@ -71,8 +72,8 @@ if st.button("predict"):
     ]])
     prediction=model.predict(input_data)[0]
 
-    st.subheader("r")
+    st.subheader("Result:")
     if prediction==0:
         st.error("CANCER")
     else:
-        st.succcess("NOT CANCER")
+        st.success("NOT CANCER")
